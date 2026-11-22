@@ -143,6 +143,15 @@ export type InvoiceObservation = {
   createdAt: string;
 };
 
+export type JournalEntry = {
+  id: string;
+  note: string;
+  templateId: string | null;
+  templateName: string | null;
+  responses: Record<string, string>;
+  createdAt: string;
+};
+
 export type ArchivedInvoice = {
   id: string;
   fileName: string;

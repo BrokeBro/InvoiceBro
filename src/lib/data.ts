@@ -7,6 +7,7 @@ import type {
   Client,
   InvoiceObservation,
   Invoice,
+  JournalEntry,
   ObservationTemplate,
   Organization,
 } from "@/lib/types";
@@ -145,6 +146,16 @@ export async function listInvoiceObservations(
     const data = doc.data();
     return { id: doc.id, ...data, includeInPdf: data.includeInPdf ?? false } as InvoiceObservation;
   });
+}
+
+export async function listJournalEntries(orgId: string): Promise<JournalEntry[]> {
+  const snapshot = await adminDb()
+    .collection(`organizations/${orgId}/journalEntries`)
+    .orderBy("createdAt", "desc")
+    .limit(500)
+    .get();
+
+  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() } as JournalEntry));
 }
 
 export async function listArchivedInvoices(orgId: string): Promise<ArchivedInvoice[]> {

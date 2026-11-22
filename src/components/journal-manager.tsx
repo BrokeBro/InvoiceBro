@@ -55,6 +55,22 @@ export function JournalManager({
     return parts.join("\n");
   }
 
+  async function copyEntryToClipboard(entry: JournalEntry) {
+    const text = formatEntryForClipboard(entry);
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+  }
+
   async function copySelected() {
     const selectedEntries = entries.filter((e) => selected.has(e.id));
     const text = selectedEntries.map(formatEntryForClipboard).join("\n\n---\n\n");
@@ -124,6 +140,7 @@ export function JournalManager({
                 entry={entry}
                 isSelected={selected.has(entry.id)}
                 onToggle={() => toggleSelect(entry.id)}
+                onCopy={() => copyEntryToClipboard(entry)}
               />
             ))}
           </ul>
@@ -271,13 +288,16 @@ function JournalCard({
   entry,
   isSelected,
   onToggle,
+  onCopy,
 }: {
   entry: JournalEntry;
   isSelected: boolean;
   onToggle: () => void;
+  onCopy: () => void;
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const [justCopied, setJustCopied] = useState(false);
 
   function handleDelete() {
     if (!confirm("Delete this journal entry?")) return;
@@ -287,12 +307,18 @@ function JournalCard({
     });
   }
 
+  function handleCopy() {
+    onCopy();
+    setJustCopied(true);
+    setTimeout(() => setJustCopied(false), 2000);
+  }
+
   const responses = Object.entries(entry.responses);
   const date = new Date(entry.createdAt);
 
   return (
     <li
-      className={`rounded-xl border bg-white p-4 transition ${
+      className={`select-text rounded-xl border bg-white p-4 transition ${
         isSelected
           ? "border-blue-400 ring-2 ring-blue-100"
           : "border-slate-200"
@@ -312,14 +338,23 @@ function JournalCard({
               {date.toLocaleDateString()} at{" "}
               {date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
             </p>
-            <button
-              type="button"
-              disabled={pending}
-              onClick={handleDelete}
-              className="shrink-0 text-xs text-slate-400 transition hover:text-red-600 disabled:opacity-60"
-            >
-              Delete
-            </button>
+            <div className="flex shrink-0 gap-2">
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="text-xs text-slate-400 transition hover:text-blue-600"
+              >
+                {justCopied ? "Copied!" : "Copy"}
+              </button>
+              <button
+                type="button"
+                disabled={pending}
+                onClick={handleDelete}
+                className="text-xs text-slate-400 transition hover:text-red-600 disabled:opacity-60"
+              >
+                Delete
+              </button>
+            </div>
           </div>
 
           {entry.templateName && (

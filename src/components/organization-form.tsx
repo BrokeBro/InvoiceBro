@@ -248,7 +248,7 @@ export function OrganizationForm({
               name="numberPadding"
               type="number"
               min="1"
-              max="10"
+              max="20"
               defaultValue={organization.numbering.padding}
               className={inputClass}
             />

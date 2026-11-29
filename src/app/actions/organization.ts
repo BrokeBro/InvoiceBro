@@ -28,6 +28,7 @@ export async function saveOrganization(formData: FormData): Promise<ActionResult
     paymentTermsDays: formData.get("paymentTermsDays"),
     numberPrefix: formData.get("numberPrefix") ?? "INV-",
     numberPadding: formData.get("numberPadding"),
+    numberNext: formData.get("numberNext"),
     defaultNotes: formData.get("defaultNotes") ?? "",
     paymentMethod: formData.get("paymentMethod") ?? "Bank Transfer",
     accountHolder: formData.get("accountHolder") ?? "",

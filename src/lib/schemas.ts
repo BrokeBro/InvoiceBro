@@ -60,6 +60,7 @@ export const organizationSchema = z.object({
   paymentTermsDays: z.coerce.number().int().min(0).max(365),
   numberPrefix: z.string().trim().max(20).default("INV-"),
   numberPadding: z.coerce.number().int().min(1).max(20),
+  numberNext: z.coerce.number().int().min(1).optional(),
   defaultNotes: z.string().trim().max(2000).default(""),
   // Payment details
   paymentMethod: z.string().trim().max(100).default("Bank Transfer"),

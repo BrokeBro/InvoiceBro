@@ -252,8 +252,17 @@ export function OrganizationForm({
               defaultValue={organization.numbering.padding}
               className={inputClass}
             />
+          </Field>
+          <Field label="Next invoice number">
+            <input
+              name="numberNext"
+              type="number"
+              min="1"
+              defaultValue={organization.numbering.next}
+              className={inputClass}
+            />
             <p className="mt-1.5 text-xs text-slate-400">
-              Next: {organization.numbering.prefix}
+              Preview: {organization.numbering.prefix}
               {String(organization.numbering.next).padStart(organization.numbering.padding, "0")}
             </p>
           </Field>

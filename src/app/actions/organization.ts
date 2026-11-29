@@ -85,7 +85,7 @@ export async function saveOrganization(formData: FormData): Promise<ActionResult
       numbering: {
         prefix: input.numberPrefix,
         padding: input.numberPadding,
-        next: org.numbering?.next ?? 1,
+        next: input.numberNext ?? org.numbering?.next ?? 1,
       },
       defaults: {
         currency: input.currency,
